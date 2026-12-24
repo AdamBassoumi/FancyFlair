@@ -10,7 +10,17 @@ const PATHS = {
 @Component({
   selector: 'app-icon',
   standalone: true,
-  template: `<svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="path" /></svg>`,
+  // Filled in when it is in a pressed button with the class `group`.
+  host: { class: 'inline-flex group-aria-pressed:text-coral' },
+  template: `
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      class="h-[1.35rem] w-[1.35rem] fill-none stroke-current stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round] group-aria-pressed:fill-current"
+    >
+      <path [attr.d]="path" />
+    </svg>
+  `,
 })
 export class IconComponent {
   path = '';

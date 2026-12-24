@@ -1,4 +1,4 @@
-import { CurrencyPipe, DatePipe, NgFor, NgIf } from '@angular/common';
+import { CurrencyPipe, DatePipe, NgClass, NgFor, NgIf } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
@@ -16,49 +16,49 @@ import { MissingPage } from './missing.page';
 @Component({
   standalone: true,
   imports: [
-    CurrencyPipe, DatePipe, FormsModule, IconComponent, MissingPage, NgFor, NgIf, PaperCardComponent, RouterLink,
+    CurrencyPipe, DatePipe, FormsModule, IconComponent, MissingPage, NgClass, NgFor, NgIf, PaperCardComponent, RouterLink,
     StarsComponent,
   ],
   template: `
     <app-missing *ngIf="missing"></app-missing>
-    <main *ngIf="product as product" class="wrap">
-      <div class="product">
-        <div class="table opens">
-          <app-paper-card [image]="product.image" [alt]="product.name">
+    <main *ngIf="product as product" class="wrap pb-16 pt-8">
+      <div class="grid grid-cols-1 items-start gap-7 wide:grid-cols-[1.1fr_1fr] wide:gap-12">
+        <div class="group/card grid place-items-center rounded-lg bg-turquoise px-5 py-8 wide:min-h-[30rem] wide:p-10">
+          <app-paper-card class="w-52 [--depth:2600px] wide:w-[min(100%,20rem)]" [image]="product.image" [alt]="product.name">
             <span>{{ product.name }}</span>
           </app-paper-card>
         </div>
         <div>
-          <h1>{{ product.name }}</h1>
+          <h1 class="mb-[0.4rem]">{{ product.name }}</h1>
           <p>
             by <a [routerLink]="['/shops', product.shopId]">{{ product.shopName }}</a>,
-            <span class="soft">in {{ product.categoryName }}</span>
+            <span class="text-soft">in {{ product.categoryName }}</span>
           </p>
           <p *ngIf="product.reviews.length" class="rating">
             <app-stars [rating]="average"></app-stars> {{ average.toFixed(1) }}
-            <span class="soft">from {{ product.reviews.length }} {{ product.reviews.length === 1 ? 'review' : 'reviews' }}</span>
+            <span class="text-soft">from {{ product.reviews.length }} {{ product.reviews.length === 1 ? 'review' : 'reviews' }}</span>
           </p>
-          <p class="price">{{ product.price | currency }}</p>
+          <p class="mb-3 mt-5 font-display text-[1.75rem] font-bold leading-none">{{ product.price | currency }}</p>
           <p class="text">{{ product.description }}</p>
-          <div class="actions">
-            <a class="button main" [href]="product.image" [download]="product.name">
+          <div class="mb-3 mt-6 flex flex-wrap gap-[0.6rem]">
+            <a class="btn btn-main" [href]="product.image" [download]="product.name">
               <app-icon name="download"></app-icon> Download
             </a>
-            <button class="button" [attr.aria-pressed]="session.hasWished(product.id)" (click)="session.toggleWish(product.id)">
+            <button class="btn group" [attr.aria-pressed]="session.hasWished(product.id)" (click)="session.toggleWish(product.id)">
               <app-icon name="heart"></app-icon> {{ session.hasWished(product.id) ? 'Saved' : 'Save' }}
             </button>
           </div>
-          <p class="small soft">There is no payment yet, so every download is free.</p>
+          <p class="text-sm text-soft">There is no payment yet, so every download is free.</p>
         </div>
       </div>
 
-      <section class="reviews">
+      <section class="mt-12 grid max-w-[44rem] gap-4">
         <h2>Reviews</h2>
-        <p *ngIf="!product.reviews.length" class="soft">Nobody has reviewed this card yet.</p>
+        <p *ngIf="!product.reviews.length" class="text-soft">Nobody has reviewed this card yet.</p>
         <ul>
-          <li *ngFor="let review of product.reviews">
+          <li class="border-t border-line py-4" *ngFor="let review of product.reviews">
             <p class="rating"><app-stars [rating]="review.rating"></app-stars> <strong>{{ review.author }}</strong>
-              <span class="soft small">{{ review.writtenOn | date: 'd MMMM y' }}</span></p>
+              <span class="text-sm text-soft">{{ review.writtenOn | date: 'd MMMM y' }}</span></p>
             <p class="text">{{ review.text }}</p>
           </li>
         </ul>
@@ -66,17 +66,21 @@ import { MissingPage } from './missing.page';
         <p *ngIf="!session.me">
           <a [routerLink]="['/login']" [queryParams]="{ next: '/products/' + product.id }">Log in</a> to write a review.
         </p>
-        <form *ngIf="canReview" class="fields" (ngSubmit)="send()">
+        <form *ngIf="canReview" class="fields mt-4" (ngSubmit)="send()">
           <h3>Write a review</h3>
-          <fieldset class="pick">
-            <legend>Your rating</legend>
-            <label *ngFor="let value of [1, 2, 3, 4, 5]" [class.on]="value <= rating">
-              <input type="radio" name="rating" [value]="value" [(ngModel)]="rating" />
-              <span class="hidden">{{ value }} {{ value === 1 ? 'star' : 'stars' }}</span>
+          <fieldset class="flex">
+            <legend class="px-0.5 font-semibold">Your rating</legend>
+            <label
+              *ngFor="let value of [1, 2, 3, 4, 5]"
+              class="star h-10 w-10 cursor-pointer focus-within:bg-ink hover:bg-ink"
+              [ngClass]="value <= rating ? 'bg-star' : 'bg-line'"
+            >
+              <input class="absolute opacity-0" type="radio" name="rating" [value]="value" [(ngModel)]="rating" />
+              <span class="sr-only">{{ value }} {{ value === 1 ? 'star' : 'stars' }}</span>
             </label>
           </fieldset>
-          <label>Your review <textarea name="text" rows="3" maxlength="1000" required [(ngModel)]="text"></textarea></label>
-          <button class="button main" [disabled]="sending || !text.trim()">Send</button>
+          <label>Your review <textarea class="field" name="text" rows="3" maxlength="1000" required [(ngModel)]="text"></textarea></label>
+          <button class="btn btn-main" [disabled]="sending || !text.trim()">Send</button>
         </form>
       </section>
     </main>

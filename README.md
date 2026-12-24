@@ -14,7 +14,7 @@ Every product is a folded paper card, and opens when you point at it.
 | --- | --- |
 | ![Home page](docs/home.jpg) | ![Saved cards, one of them open](docs/saved.jpg) |
 
-**Built with** Angular, Spring Boot and MySQL.
+**Built with** Angular, Tailwind CSS, Spring Boot and MySQL.
 
 ## Try it
 

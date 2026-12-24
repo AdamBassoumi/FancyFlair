@@ -13,28 +13,31 @@ import { StarsComponent } from '../shared/stars.component';
   standalone: true,
   imports: [CurrencyPipe, IconComponent, NgFor, NgIf, RouterLink, StarsComponent],
   template: `
-    <main *ngIf="shop as shop" class="wrap">
-      <div class="page-head">
+    <main *ngIf="shop as shop" class="wrap pb-16 pt-8">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1>{{ shop.name }}</h1>
           <a [routerLink]="['/shops', shop.id]">See it as a visitor</a>
         </div>
-        <a class="button main" routerLink="new"><app-icon name="plus"></app-icon> Add a card</a>
+        <a class="btn btn-main" routerLink="new"><app-icon name="plus"></app-icon> Add a card</a>
       </div>
-      <ul class="stock">
-        <li *ngFor="let product of shop.products">
-          <img [src]="product.image" alt="" />
+      <ul>
+        <li
+          *ngFor="let product of shop.products"
+          class="grid grid-cols-[3.75rem_1fr] items-center gap-5 border-t border-line py-[0.9rem] tile:grid-cols-[3.75rem_1fr_auto]"
+        >
+          <img class="aspect-[5/7] w-[3.75rem] rounded-sm object-cover" [src]="product.image" alt="" />
           <div>
-            <a [routerLink]="['/products', product.id]">{{ product.name }}</a>
-            <p class="rating small">
+            <a class="font-display text-[1.1rem] font-semibold leading-[normal] text-ink" [routerLink]="['/products', product.id]">{{ product.name }}</a>
+            <p class="rating text-sm">
               {{ product.price | currency }}
               <app-stars *ngIf="product.rating as rating" [rating]="rating"></app-stars>
-              <span class="soft">{{ product.reviewCount || 'No' }} {{ product.reviewCount === 1 ? 'review' : 'reviews' }}</span>
+              <span class="text-soft">{{ product.reviewCount || 'No' }} {{ product.reviewCount === 1 ? 'review' : 'reviews' }}</span>
             </p>
           </div>
-          <div class="actions">
-            <a class="button" [routerLink]="['edit', product.id]" [attr.aria-label]="'Edit ' + product.name">Edit</a>
-            <button class="button danger" [attr.aria-label]="'Delete ' + product.name" (click)="remove(product)">Delete</button>
+          <div class="col-start-2 flex flex-wrap gap-[0.6rem] tile:col-start-auto">
+            <a class="btn" [routerLink]="['edit', product.id]" [attr.aria-label]="'Edit ' + product.name">Edit</a>
+            <button class="btn btn-danger" [attr.aria-label]="'Delete ' + product.name" (click)="remove(product)">Delete</button>
           </div>
         </li>
       </ul>

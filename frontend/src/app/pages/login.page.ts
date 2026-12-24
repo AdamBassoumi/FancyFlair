@@ -11,16 +11,16 @@ import { Session } from '../core/session.service';
   standalone: true,
   imports: [FormsModule, NgIf, RouterLink],
   template: `
-    <main class="wrap narrow">
-      <h1>Log in</h1>
-      <form class="fields" (ngSubmit)="submit()">
-        <p *ngIf="error" class="problem" role="alert">{{ error }}</p>
-        <label>E-mail <input type="email" name="email" autocomplete="username" required [(ngModel)]="email" /></label>
+    <main class="wrap max-w-md pb-16 pt-8">
+      <h1 class="mb-6">Log in</h1>
+      <form class="fields my-6" (ngSubmit)="submit()">
+        <p *ngIf="error" class="font-semibold text-coral" role="alert">{{ error }}</p>
+        <label>E-mail <input class="field" type="email" name="email" autocomplete="username" required [(ngModel)]="email" /></label>
         <label>
           Password
-          <input type="password" name="password" autocomplete="current-password" required [(ngModel)]="password" />
+          <input class="field" type="password" name="password" autocomplete="current-password" required [(ngModel)]="password" />
         </label>
-        <button class="button main" [disabled]="sending || !email || !password">Log in</button>
+        <button class="btn btn-main" [disabled]="sending || !email || !password">Log in</button>
       </form>
       <p>New here? <a routerLink="/register" queryParamsHandling="preserve">Create an account</a></p>
     </main>
