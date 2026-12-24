@@ -10,16 +10,16 @@ import { Session } from '../core/session.service';
   standalone: true,
   imports: [FormsModule],
   template: `
-    <main class="wrap narrow">
-      <h1>Open your shop</h1>
+    <main class="wrap max-w-md pb-16 pt-8">
+      <h1 class="mb-6">Open your shop</h1>
       <p>Two lines now, your first card right after.</p>
-      <form class="fields" (ngSubmit)="submit()">
-        <label>Shop name <input name="name" maxlength="60" required [(ngModel)]="shop.name" /></label>
+      <form class="fields my-6" (ngSubmit)="submit()">
+        <label>Shop name <input class="field" name="name" maxlength="60" required [(ngModel)]="shop.name" /></label>
         <label>
           What do you make?
-          <textarea name="description" rows="4" maxlength="1000" required [(ngModel)]="shop.description"></textarea>
+          <textarea class="field" name="description" rows="4" maxlength="1000" required [(ngModel)]="shop.description"></textarea>
         </label>
-        <button class="button main" [disabled]="sending || !shop.name.trim() || !shop.description.trim()">
+        <button class="btn btn-main" [disabled]="sending || !shop.name.trim() || !shop.description.trim()">
           Open my shop
         </button>
       </form>

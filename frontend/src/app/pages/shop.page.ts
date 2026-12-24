@@ -16,23 +16,23 @@ import { MissingPage } from './missing.page';
   template: `
     <app-missing *ngIf="shop === null"></app-missing>
     <ng-container *ngIf="shop as shop">
-      <section class="hero short">
-        <div class="wrap">
+      <section class="-mt-px overflow-x-clip bg-turquoise">
+        <div class="wrap flex min-h-52 flex-col items-start justify-between gap-8 pb-10 pt-4 wide:flex-row wide:items-center">
           <div>
-            <h1>{{ shop.name }}</h1>
-            <p class="text">{{ shop.description }}</p>
-            <p class="small">Open since {{ shop.openedOn | date: 'MMMM y' }}</p>
+            <h1 class="text-[length:clamp(2rem,5vw,3rem)] leading-none tracking-[-0.035em]">{{ shop.name }}</h1>
+            <p class="text mt-[1.1rem] max-w-[50ch] text-lg">{{ shop.description }}</p>
+            <p class="mt-[1.1rem] max-w-[34ch] text-[0.9rem]">Open since {{ shop.openedOn | date: 'MMMM y' }}</p>
           </div>
-          <a *ngIf="session.me?.shopId === shop.id; else follow" class="button" routerLink="/my-shop">Manage my shop</a>
+          <a *ngIf="session.me?.shopId === shop.id; else follow" class="btn" routerLink="/my-shop">Manage my shop</a>
           <ng-template #follow>
-            <button class="button" [attr.aria-pressed]="session.isFollowing(shop.id)" (click)="session.toggleFollow(shop.id)">
+            <button class="btn" [attr.aria-pressed]="session.isFollowing(shop.id)" (click)="session.toggleFollow(shop.id)">
               {{ session.isFollowing(shop.id) ? 'Following' : 'Follow this shop' }}
             </button>
           </ng-template>
         </div>
       </section>
-      <main class="wrap">
-        <div class="grid">
+      <main class="wrap pb-16 pt-8">
+        <div class="cards">
           <app-product-tile *ngFor="let product of shop.products" [product]="product"></app-product-tile>
         </div>
         <p *ngIf="!shop.products.length" class="empty">

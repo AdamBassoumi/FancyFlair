@@ -15,38 +15,38 @@ const MAX_BYTES = 5 * 1024 * 1024;
   standalone: true,
   imports: [FormsModule, NgFor, NgIf, PaperCardComponent, RouterLink],
   template: `
-    <main class="wrap">
-      <h1>{{ id ? 'Edit your card' : 'Add a card' }}</h1>
-      <div class="product">
-        <div class="table opens">
-          <app-paper-card *ngIf="preview; else noPicture" [image]="preview" alt="Your picture"></app-paper-card>
-          <ng-template #noPicture><p>Your card appears here as soon as you choose a picture.</p></ng-template>
+    <main class="wrap pb-16 pt-8">
+      <h1 class="mb-6">{{ id ? 'Edit your card' : 'Add a card' }}</h1>
+      <div class="grid grid-cols-1 items-start gap-7 wide:grid-cols-[1.1fr_1fr] wide:gap-12">
+        <div class="group/card grid place-items-center rounded-lg bg-turquoise px-5 py-8 wide:min-h-[30rem] wide:p-10">
+          <app-paper-card *ngIf="preview; else noPicture" class="w-52 [--depth:2600px] wide:w-[min(100%,20rem)]" [image]="preview" alt="Your picture"></app-paper-card>
+          <ng-template #noPicture><p class="max-w-[24ch] text-center font-display text-xl font-semibold leading-[1.3]">Your card appears here as soon as you choose a picture.</p></ng-template>
         </div>
         <form #form="ngForm" class="fields" (ngSubmit)="submit()">
           <label>
             Picture
-            <input type="file" accept="image/png,image/jpeg" (change)="choose($event)" />
-            <span class="small soft">PNG or JPEG, 5 MB at most. This is also the file people download.</span>
+            <input class="field" type="file" accept="image/png,image/jpeg" (change)="choose($event)" />
+            <span class="text-sm font-normal text-soft">PNG or JPEG, 5 MB at most. This is also the file people download.</span>
           </label>
-          <p *ngIf="pictureError" class="problem" role="alert">{{ pictureError }}</p>
-          <label>Name <input name="name" maxlength="80" required [(ngModel)]="product.name" /></label>
+          <p *ngIf="pictureError" class="font-semibold text-coral" role="alert">{{ pictureError }}</p>
+          <label>Name <input class="field" name="name" maxlength="80" required [(ngModel)]="product.name" /></label>
           <label>
             Category
-            <select name="category" required [(ngModel)]="product.categoryId">
+            <select class="field" name="category" required [(ngModel)]="product.categoryId">
               <option *ngFor="let category of categories" [ngValue]="category.id">{{ category.name }}</option>
             </select>
           </label>
           <label>
             Price ($)
-            <input type="number" name="price" min="0.01" max="10000" step="0.01" required [(ngModel)]="product.price" />
+            <input class="field" type="number" name="price" min="0.01" max="10000" step="0.01" required [(ngModel)]="product.price" />
           </label>
           <label>
             Description
-            <textarea name="description" rows="4" maxlength="2000" required [(ngModel)]="product.description"></textarea>
+            <textarea class="field" name="description" rows="4" maxlength="2000" required [(ngModel)]="product.description"></textarea>
           </label>
-          <div class="actions">
-            <button class="button main" [disabled]="sending || form.invalid || !preview">Save</button>
-            <a class="button" routerLink="/my-shop">Cancel</a>
+          <div class="mb-3 mt-6 flex flex-wrap gap-[0.6rem]">
+            <button class="btn btn-main" [disabled]="sending || form.invalid || !preview">Save</button>
+            <a class="btn" routerLink="/my-shop">Cancel</a>
           </div>
         </form>
       </div>

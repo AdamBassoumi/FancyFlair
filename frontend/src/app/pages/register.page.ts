@@ -10,16 +10,17 @@ import { Session } from '../core/session.service';
   standalone: true,
   imports: [FormsModule, RouterLink],
   template: `
-    <main class="wrap narrow">
-      <h1>Create an account</h1>
-      <form #form="ngForm" class="fields" (ngSubmit)="submit()">
-        <label>Name <input name="name" autocomplete="name" maxlength="60" required [(ngModel)]="account.name" /></label>
+    <main class="wrap max-w-md pb-16 pt-8">
+      <h1 class="mb-6">Create an account</h1>
+      <form #form="ngForm" class="fields my-6" (ngSubmit)="submit()">
+        <label>Name <input class="field" name="name" autocomplete="name" maxlength="60" required [(ngModel)]="account.name" /></label>
         <label>
-          E-mail <input type="email" name="email" autocomplete="username" email required [(ngModel)]="account.email" />
+          E-mail <input class="field" type="email" name="email" autocomplete="username" email required [(ngModel)]="account.email" />
         </label>
         <label>
           Password
           <input
+            class="field"
             type="password"
             name="password"
             autocomplete="new-password"
@@ -28,9 +29,9 @@ import { Session } from '../core/session.service';
             required
             [(ngModel)]="account.password"
           />
-          <span class="small soft">At least 8 characters</span>
+          <span class="text-sm font-normal text-soft">At least 8 characters</span>
         </label>
-        <button class="button main" [disabled]="sending || form.invalid">Create my account</button>
+        <button class="btn btn-main" [disabled]="sending || form.invalid">Create my account</button>
       </form>
       <p>Already have one? <a routerLink="/login" queryParamsHandling="preserve">Log in</a></p>
     </main>
