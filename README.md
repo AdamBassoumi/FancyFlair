@@ -1,27 +1,74 @@
-# Angular
+# FancyFlair
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.2.11.
+A marketplace for printable cards and planners. Designers open a shop and add
+their work; visitors look around, save what they like and write reviews.
 
-## Development server
+University project (TEK-UP, 2024-2025), reworked since: the pages were redesigned,
+the backend was added to this repository, and accounts are now real.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+![Demo: paper cards open under the pointer, then one is saved](docs/demo.gif)
 
-## Code scaffolding
+Every product is a folded paper card, and opens when you point at it.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+| Home page | Saved cards |
+| --- | --- |
+| ![Home page](docs/home.jpg) | ![Saved cards, one of them open](docs/saved.jpg) |
 
-## Build
+**Built with** Angular, Spring Boot and MySQL.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Try it
 
-## Running unit tests
+Needs Java 17+, Maven and Node 18+. The demo needs no database.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+```bash
+cd backend
+mvn spring-boot:run -Dspring-boot.run.profiles=demo
+```
 
-## Running end-to-end tests
+```bash
+cd frontend
+npm install
+npm start
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Open <http://localhost:4200>. To log in, use `demo@example.com` and `demo-demo`,
+an account that exists only in the demo. The shops, people and cards are made up,
+and the card pictures were drawn for this project.
 
-## Further help
+## Use it with MySQL
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Start the backend without the demo profile, and set `DB_URL`, `DB_USER` and
+`DB_PASSWORD`. Pictures go to the `uploads` folder, or to the one in `UPLOADS`.
+The tables have new names, so data from the first version is not picked up.
+
+## How it is organised
+
+```
+backend/   Spring Boot
+  account/   registration, login, saved cards, followed shops
+  shop/      shops
+  product/   products, categories, reviews, pictures
+  common/    security and errors
+frontend/  Angular
+  core/      calls to the backend, session, page guards
+  pages/     one file per page
+  shared/    header, product tile, paper card, stars
+```
+
+- The login is a server session in a cookie that scripts cannot read, with CSRF
+  protection.
+- The server decides who may change what. A product can only be changed by the
+  shop that owns it, and nobody can review their own.
+- An uploaded file must really be a PNG or JPEG, and gets a new name.
+
+## Tests
+
+```bash
+cd backend && mvn test
+cd frontend && npm test
+```
+
+## Known limits
+
+- There is no payment, so every download is free.
+- There is no password reset, and no page to manage categories.
